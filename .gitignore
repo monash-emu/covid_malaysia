@@ -1,0 +1,73 @@
+# Python stuff
+Pipfile.lock
+**/*.pyc
+venv/
+env/
+condaenv/
+.pytest_cache
+*.cprof
+*.egg-info
+
+# Sphinx docs
+_build
+docs/examples
+
+# Benchmarking
+benchmark.json
+.benchmarks/
+
+# IDE stuff
+.idea
+.spyderworkspace
+.vscode
+*.ipynb
+/.vs
+/AuTuMN.sln
+/AuTuMN.pyproj.user
+/AuTuMN.pyproj
+
+# Images
+*.png
+
+# Data
+*.db
+*.parquet
+
+# Runtime artifacts
+logs/
+*.log
+*.pkl
+*ipynb_checkpoints*
+
+# Ignore notebooks by default, but users can add with -f
+notebooks/
+
+# Similarly, assume pickles are not to be committed
+*.pickle
+*.pkl
+
+# Track encrypted input database.
+!data/inputs/inputs.db
+
+# Website stuff
+node_modules/
+.next/
+website.json
+out/
+
+# Python packaging stuff
+autumn.egg*
+build/
+dist/
+
+# R stuff
+.Rhistory
+
+# Scripts, secrets
+osx_boot.sh
+*.secret.*
+fil-result/
+
+# TeX stuff (all the automatically generated files, except .log which is included above)
+docs/tex/user/
+

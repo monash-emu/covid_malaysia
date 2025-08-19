@@ -1,0 +1,172 @@
+---
+
+country:
+  iso3: MYS
+
+ref_mixing_iso3: CHN
+
+population:
+  year: 2020
+
+sojourns:
+  active:
+    total_time: 7.75
+    proportion_early: 0.333
+  latent:
+    total_time: 4.
+    proportion_early: 0.5
+  recovered: 180.
+
+time:
+  start: 367. #jan 01, 2021
+  end: 1096
+
+activate_random_process: False
+
+contact_rate: 0.165
+infectious_seed: 10000.
+
+immunity_stratification:
+  prop_immune: .0
+  prop_high_among_immune: .0
+
+  infection_risk_reduction:  # High parameter now irrelevant, because prop_high_among_immune is zero
+    low: 0.5
+    high: 0.7
+
+vaccination:
+  data_thinning: 4
+  scenario: 0
+
+voc_emergence:
+  beta:
+    starting_strain: true
+    seed_prop: 1.
+    contact_rate_multiplier: 1.
+    immune_escape: 0.
+    hosp_protection: 0.
+    death_protection: 0.75
+    icu_multiplier: 1.
+    cross_protection:
+      beta:
+        early_reinfection: 1.
+        late_reinfection: 1.
+      delta:
+        early_reinfection: .2
+        late_reinfection: 0.
+      omicron:
+        early_reinfection: 1.
+        late_reinfection: 0.
+  delta:
+    starting_strain: false
+    seed_prop: 0.
+    new_voc_seed:
+      start_time: 460.
+      entry_rate: 10.
+      seed_duration: 1.
+    contact_rate_multiplier: 1.
+    immune_escape: 0.
+    hosp_protection: 0.37
+    death_protection: 0.
+    icu_multiplier: 0.8
+    cross_protection:
+      beta:
+        early_reinfection: 1.
+        late_reinfection: 0.
+      delta:
+        early_reinfection: 1.
+        late_reinfection: 0.
+      omicron:
+        early_reinfection: 0.4  # 60% immune escape
+        late_reinfection: 0.4
+  omicron:
+    starting_strain: false
+    seed_prop: 0.
+    new_voc_seed:
+      start_time: 580.
+      entry_rate: 10.
+      seed_duration: 1.
+    contact_rate_multiplier: 1.
+    immune_escape: 0.2
+    hosp_protection: 0.45
+    death_protection: 0.75
+    relative_latency: 0.6667
+    relative_active_period: 1.
+    icu_multiplier: 0.35
+    cross_protection:
+      beta:
+        early_reinfection: 1.
+        late_reinfection: 0.
+      delta:
+        early_reinfection: 1.
+        late_reinfection: 0.
+      omicron:
+        early_reinfection: 1.
+        late_reinfection: 0.
+
+#testing_to_detection:
+#  assumed_tests_parameter: 1.e-3
+#  assumed_cdr_parameter: 0.12
+#  smoothing_period: 14
+#  floor_value: 0.
+
+detect_prop: 0.1
+
+is_dynamic_mixing_matrix: true  # FIXME: turned off to keep previous calibration after fixing dynamic matrix issue.
+
+hospital_stay:
+  hospital_all:
+    parameters:
+      mean: 6.
+  icu:
+    parameters:
+      mean: 10.
+
+age_stratification:
+  cfr:
+    multiplier: 0.15
+  prop_hospital:
+    multiplier: 0.25
+mobility:
+  lockdown_1_mobility: 0.8 #national lockdown in june, 2021
+  lockdown_2_mobility: 0.9 # state wide lockdown in jan, 2021
+  constant_mobility: false
+  scenario_number: 0
+  google_mobility_locations:
+    work:
+      workplaces: 1.
+    other_locations:
+      retail_and_recreation: 0.333
+      grocery_and_pharmacy: 0.333
+      parks: 0.
+      transit_stations: 0.334
+  mixing:
+    school:
+      append: false
+      times:
+        - 2022-01-20
+        - 2022-02-20
+        - 2022-02-21 # school holidays
+        - 2022-03-21 # school holidays
+      values:
+        - 0.5
+        - 0.5
+        - 0.
+        - 0.
+
+
+requested_cumulative_outputs: ['infection_deaths', 'hospital_occupancy', 'icu_occupancy']
+cumulative_start_time: 367
+
+request_notifications_by_age: true
+request_hospital_admissions_by_age: true
+request_hospital_occupancy_by_age: true
+request_icu_admissions_by_age: true
+request_icu_occupancy_by_age: true
+request_infection_deaths_by_age: true
+request_non_hospitalised_notifications: true
+
+request_strain_prevalence: [BASE_COMPARTMENTS]
+strains: ['beta', 'delta', 'omicron']
+
+#request_immunity_props: ['none', 'low', 'high']
